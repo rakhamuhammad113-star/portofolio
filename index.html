@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio Rakha</title>
+<style>
+  /* Layout: satu kolom lebar 880px, rata kiri. Hero memuat huruf R putus-putus seperti lembar latihan menebalkan huruf. Dua warna saja: putih dan biru. */
+  :root {
+    --bg: #ffffff;
+    --fg: #0d2a66;
+    --muted: #4a63a0;
+    --blue: #1f4fd8;
+    --tint: #eef3ff;
+    --line: #cfdcf7;
+    --on-blue: #ffffff;
+    --display: "Times New Roman", Times, "Liberation Serif", serif;
+    --text: "Times New Roman", Times, "Liberation Serif", serif;
+  }
+  :root { color-scheme: light; } /* sengaja satu tema: latar selalu putih */
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--text); font-size: 18px; line-height: 1.6; margin: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 56px;
+  }
+  .wrap { max-width: 880px; margin-inline: auto; }
+  a { color: var(--blue); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+
+  /* Navbar */
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+  .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 2px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+  .nav .brand { font-family: var(--display); font-weight: 700; font-size: 1.15rem; color: var(--blue); text-decoration: none; white-space: nowrap; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; overflow-x: auto; min-width: 0; scrollbar-width: none; }
+  .nav ul::-webkit-scrollbar { display: none; }
+  .nav li a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--fg); text-decoration: none; font-weight: 600; font-size: 16px; white-space: nowrap; }
+  .nav li a:hover { background: var(--tint); color: var(--blue); }
+  section, .hero { scroll-margin-top: 72px; }
+  @media (max-width: 560px) { .nav .brand { display: none; } .nav ul { width: 100%; justify-content: space-between; } }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding-block: 56px 40px; border-bottom: 2px solid var(--blue); }
+  .hero > div { min-width: 0; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 12px; }
+  h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); font-weight: 700; letter-spacing: -.02em; }
+  .sub { margin: 16px 0 0; color: var(--muted); max-width: 46ch; font-size: 1.05rem; }
+  .trace { width: clamp(96px, 22vw, 190px); height: auto; flex: none; }
+  .trace .letter { font-family: var(--display); font-weight: 700; font-size: 230px; fill: none; stroke: var(--blue); stroke-width: 4; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .trace .done { font-family: var(--display); font-weight: 700; font-size: 230px; fill: none; stroke: var(--blue); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 190 800; stroke-dashoffset: 0; opacity: .9; }
+  .foto { width: clamp(120px, 24vw, 190px); aspect-ratio: 2 / 3; height: auto; object-fit: cover; border: 3px solid var(--blue); border-radius: 14px; display: block; }
+  @media (max-width: 560px) { .hero { grid-template-columns: 1fr; } .foto { order: -1; width: 120px; } }
+
+  /* Sections */
+  section { padding-block: 40px 0; }
+  h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  h2::after { content: ""; flex: 1; height: 2px; background: var(--line); }
+
+  .about { max-width: 62ch; margin: 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin: 24px 0 0; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .facts div { padding: 14px 18px; border-right: 2px solid var(--line); min-width: 0; }
+  .facts div:last-child { border-right: 0; }
+  .facts dt { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .facts dd { margin: 4px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+  @media (max-width: 640px) { .facts div { border-right: 0; border-bottom: 2px solid var(--line); } .facts div:last-child { border-bottom: 0; } }
+
+  .hobi-label { margin: 24px 0 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  /* Projects: baris besar dan baris kecil, bukan kartu seragam */
+  .project.featured { background: var(--blue); color: var(--on-blue); border-radius: 16px; padding: clamp(20px, 4vw, 32px); }
+  .project.featured .tag { color: var(--on-blue); border-color: var(--on-blue); }
+  .project.featured a { color: var(--on-blue); font-weight: 600; }
+  .project h3 { font-size: 1.55rem; margin: 10px 0 10px; }
+  .project p { margin: 0 0 12px; max-width: 60ch; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border: 2px solid var(--blue); color: var(--blue); border-radius: 999px; padding: 2px 10px; }
+  .ai-note { font-size: 14px; opacity: .92; border-top: 1px solid currentColor; padding-top: 12px; margin-top: 16px; }
+  .project.plain { border-bottom: 2px solid var(--line); border-top: 0; padding: 24px 4px 4px; }
+  .project.plain h3 { color: var(--fg); }
+  .project.plain p { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+  /* Skills + tools */
+  .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  .two > div { min-width: 0; }
+  .two h2 { margin-bottom: 16px; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; gap: 0; } }
+  ul.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  ul.skills li { padding-left: 18px; position: relative; font-weight: 500; }
+  ul.skills li::before { content: ""; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  ul.skills small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .chips li { background: var(--tint); border: 2px solid var(--line); border-radius: 8px; padding: 6px 14px; font-weight: 600; font-size: 15px; }
+
+  /* Kontak */
+  .contact { display: grid; gap: 14px; max-width: 520px; }
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 2px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+  .row .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; width: 64px; flex: none; }
+  .row .v { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 500; user-select: all; }
+  button.copy { font: inherit; font-size: 14px; font-weight: 600; background: var(--blue); color: var(--on-blue); border: 0; border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+  button.copy:hover { filter: brightness(1.08); }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 2px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (prefers-reduced-motion: no-preference) { button.copy { transition: filter .15s; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Navigasi halaman">
+    <a class="brand" href="#tentang">Rakha</a>
+    <ul>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#project">Project</a></li>
+      <li><a href="#skill">Skill</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Portofolio · UKK PPLG 2026</p>
+      <h1>Muhammad Rakha</h1>
+      <p class="sub">Siswa kelas X PPLG A, SMK Negeri 2 Banjarmasin. Saya belajar membuat game dan website yang berguna.</p>
+    </div>
+    <img class="foto" src="foto.jpg" alt="Foto Muhammad Rakha memakai seragam sekolah" width="560" height="840">
+  </header>
+
+  <section id="tentang">
+    <h2>Tentang saya</h2>
+    <p class="about">Saya sedang belajar Pengembangan Perangkat Lunak dan Gim di kelas X. Saya suka merancang tampilan dan alur sebuah aplikasi, lalu mengujinya sampai nyaman dipakai.</p>
+    <dl class="facts">
+      <div><dt>Nama</dt><dd>Muhammad Rakha</dd></div>
+      <div><dt>Kelas</dt><dd>X PPLG A</dd></div>
+      <div><dt>Sekolah</dt><dd>SMK Negeri 2 Banjarmasin</dd></div>
+    </dl>
+    <p class="hobi-label">Hobi</p>
+    <ul class="chips"><li>Futsal</li><li>Main game olahraga</li></ul>
+  </section>
+
+  <section id="project">
+    <h2>Project</h2>
+    <article class="project featured">
+      <span class="tag">Game edukasi</span>
+      <h3>Ayo Tebalkan Huruf</h3>
+      <p>Game untuk anak PAUD berlatih menebalkan huruf A, B, dan C. Huruf dinyatakan selesai otomatis saat terisi penuh, ada level yang terkunci, progres tersimpan, kucing pemandu, dubbing, dan musik latar.</p>
+      <div class="links"><a href="https://scratch.mit.edu/projects/1381673250" target="_blank" rel="noopener">Mainkan di Scratch</a></div>
+      <p class="ai-note">Dibuat dengan Scratch dan TurboWarp. Ide, desain tampilan, dan perencanaan level oleh saya. Logika kode dibantu AI (Claude).</p>
+    </article>
+    <article class="project plain">
+      <span class="tag">Website</span>
+      <h3>Pricelist Restoran Sederhana</h3>
+      <p>Website daftar harga menu untuk restoran sederhana, dikerjakan sebagai latihan membuat halaman web.</p>
+    </article>
+  </section>
+
+  <section>
+    <div class="two">
+      <div id="skill">
+        <h2>Skill</h2>
+        <ul class="skills">
+          <li>Mendesain tampilan dan alur menu game<small>Menentukan urutan layar, tombol, dan petunjuk untuk pengguna</small></li>
+          <li>Merencanakan level dan fitur<small>Menyusun tahapan huruf, kunci level, dan fitur pendukung</small></li>
+        </ul>
+      </div>
+      <div id="tools">
+        <h2>Tools</h2>
+        <ul class="chips">
+          <li>VS Code</li><li>Scratch</li><li>TurboWarp</li><li>Claude</li><li>GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <div class="contact">
+      <div class="row"><span class="k">Email</span><span class="v" id="mail">rakhamuhammad113@gmail.com</span><button class="copy" type="button" id="copyMail">Salin</button></div>
+      <div class="row"><span class="k">GitHub</span><a class="v" href="https://github.com/rakhamuhammad113-star" target="_blank" rel="noopener">github.com/rakhamuhammad113-star</a></div>
+    </div>
+  </section>
+
+  <footer>Muhammad Rakha · X PPLG A · SMK Negeri 2 Banjarmasin · 2026</footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyMail');
+    var text = document.getElementById('mail');
+    btn.addEventListener('click', function () {
+      function done() { btn.textContent = 'Tersalin'; setTimeout(function () { btn.textContent = 'Salin'; }, 1600); }
+      function select() {
+        try { var r = document.createRange(); r.selectNodeContents(text); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+        btn.textContent = 'Tekan salin';
+      }
+      try {
+        navigator.clipboard.writeText(text.textContent.trim()).then(done, select);
+      } catch (e) { select(); }
+    });
+  })();
+</script>
+
+</body>
+</html>
