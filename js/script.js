@@ -2,6 +2,8 @@
   const body = document.body;
   const themeToggle = document.getElementById('theme-toggle');
   const themeIcon = themeToggle?.querySelector('.theme-icon');
+  const langToggle = document.getElementById('lang-toggle');
+  const navShell = document.getElementById('nav-shell');
   const menuToggle = document.querySelector('.menu-toggle');
   const navMenu = document.getElementById('nav-menu');
   const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
@@ -28,14 +30,26 @@
       menu_close: 'Tutup menu navigasi',
       nav_home: 'HOME', nav_about: 'ABOUT', nav_skills: 'SKILLS', nav_projects: 'PROJECTS', nav_experience: 'EXPERIENCE', nav_contact: 'CONTACT',
       home_aria: 'Beranda',
+      hero_badge: 'Siap Belajar & Berkolaborasi',
       hero_eyebrow: 'Portofolio Siswa PPLG',
       hero_role: 'Front-End Web Developer / Pelajar PPLG',
       hero_intro: 'Saya siswa kelas X PPLG A di SMK Negeri 2 Banjarmasin yang sedang mempelajari pengembangan web dan gim. Saya senang membuat tampilan yang rapi, mudah digunakan, dan bermanfaat bagi pengguna.',
+      hero_fact_location: 'Banjarmasin, Indonesia',
+      hero_fact_focus: 'Front-End & UI',
+      hero_fact_level: 'Kelas X PPLG A',
+      hero_facts_aria: 'Ringkasan profil',
+      hero_stats_aria: 'Ringkasan angka',
       hero_cta_projects: 'Lihat Projects',
       hero_cta_contact: 'Hubungi Saya',
+      stat_projects: 'Proyek Selesai',
+      stat_skills: 'Kategori Skill',
+      stat_journey: 'Perjalanan Belajar',
       profile_alt: 'Foto Muhammad Rakha',
       profile_caption: 'X PPLG A · SMKN 2 Banjarmasin',
+      hero_chip: 'Sedang belajar',
+
       about_aria: 'Tentang saya',
+      eyebrow_about: 'Tentang',
       about_title: 'Tentang Saya',
       about_subtitle: 'Profil singkat, latar belakang pendidikan, dan arah pengembangan diri saya di bidang teknologi.',
       about_profile_title: 'Profil Singkat',
@@ -46,35 +60,62 @@
       about_class_label: 'Kelas', about_class_value: 'X PPLG A',
       about_interest_label: 'Minat Teknologi', about_interest_value: 'Front-End Web, UI, Game Edukasi',
       about_goal_label: 'Tujuan Karier', about_goal_value: 'Menjadi Front-End Web Developer yang mampu membuat produk digital bermanfaat',
-      skills_aria: 'Keahlian', skills_title: 'Keahlian', skills_subtitle: 'Kemampuan teknis dan nonteknis yang sedang saya pelajari dan kembangkan secara realistis.',
-      skills_tech_title: 'Skill Teknis', skills_soft_title: 'Skill Nonteknis',
-      skills_tech_aria: 'Daftar skill teknis', skills_soft_aria: 'Daftar skill nonteknis',
-      skill_js: 'JavaScript Dasar', skill_git: 'Git & GitHub Dasar', skill_responsive: 'Responsive Layout Dasar',
+
+      skills_aria: 'Keahlian',
+      eyebrow_skills: 'Keahlian',
+      skills_title: 'Tech Stack & Skills',
+      skills_subtitle: 'Kemampuan teknis dan nonteknis yang sedang saya pelajari dan kembangkan secara realistis.',
+      skills_category_frontend: 'Front-End',
+      skills_category_tools: 'Tools & Workflow',
+      skills_category_creative: 'Kreatif & Game',
+      skills_category_soft: 'Soft Skills',
+      skills_frontend_aria: 'Skill front-end',
+      skills_tools_aria: 'Skill tools dan workflow',
+      skills_creative_aria: 'Skill kreatif dan game',
+      skills_soft_aria: 'Daftar soft skill',
+      skill_js: 'JavaScript Dasar',
+      skill_responsive: 'Responsive Layout Dasar',
+      skill_git: 'Git & GitHub Dasar',
+      skill_devtools: 'Browser DevTools',
+      skill_vercel: 'Deploy Vercel (Dasar)',
+      skill_level_design: 'Desain Level',
+      skill_educational_game: 'Game Edukasi',
       skill_communication: 'Komunikasi', skill_teamwork: 'Kerja Tim', skill_learning: 'Mau Belajar', skill_time: 'Manajemen Waktu Dasar', skill_problem: 'Problem Solving Dasar', skill_responsibility: 'Tanggung Jawab',
       skills_note: 'Catatan: Skill di atas mencerminkan kemampuan yang sedang saya pelajari dan terus saya tingkatkan.',
-      projects_aria: 'Proyek', projects_title: 'Proyek Saya', projects_subtitle: 'Beberapa proyek yang pernah saya kerjakan. Gunakan filter atau pencarian untuk menemukan proyek.',
+
+      projects_aria: 'Proyek',
+      eyebrow_projects: 'Karya',
+      projects_title: 'Karya Pilihan',
+      projects_subtitle: 'Beberapa proyek pilihan yang pernah saya kerjakan. Gunakan pencarian atau filter untuk menjelajahi.',
       projects_search_label: 'Cari proyek', projects_search_placeholder: 'Cari nama, teknologi, atau fitur...',
       projects_filter_label: 'Filter kategori', projects_filter_aria: 'Filter kategori proyek',
       filter_all: 'Semua', filter_web: 'Web', filter_game: 'Game',
       project_detail_btn: 'Detail Proyek', project_empty: 'Tidak ada proyek yang cocok dengan filter atau pencarian Anda.',
       project_tech: 'Teknologi', project_role: 'Peran',
       modal_close: 'Tutup detail proyek',
+      modal_gallery: 'Galeri Proyek',
       modal_background: 'Latar Belakang / Masalah', modal_need: 'Kebutuhan', modal_goal: 'Tujuan',
       modal_tech_role: 'Teknologi & Peran', modal_tech: 'Teknologi', modal_role: 'Peran pribadi',
       modal_features: 'Fitur Utama', modal_process: 'Proses Pengerjaan', modal_challenge_solution: 'Tantangan & Solusi',
       modal_challenge: 'Tantangan', modal_solution: 'Solusi', modal_result_learning: 'Hasil & Pembelajaran',
       modal_result: 'Hasil', modal_learning: 'Pembelajaran', modal_links: 'Tautan', modal_no_links: 'Belum ada tautan untuk proyek ini.',
-      experience_aria: 'Pengalaman', experience_title: 'Pengalaman', experience_subtitle: 'Pengalaman belajar, proyek, dan aktivitas yang relevan dengan pengembangan diri saya.',
+
+      experience_aria: 'Pengalaman',
+      eyebrow_experience: 'Pengalaman',
+      experience_title: 'Pengalaman', experience_subtitle: 'Pengalaman belajar, proyek, dan aktivitas yang relevan dengan pengembangan diri saya.',
       exp1_title: 'Pendidikan PPLG - SMK Negeri 2 Banjarmasin', exp1_role: 'Siswa Kelas X PPLG A', exp1_desc: 'Mempelajari dasar pemrograman, logika, pembuatan website, dan pengembangan gim. Aktif mengerjakan tugas praktik dan proyek pembelajaran.',
       exp2_title: 'Proyek Game Edukasi "Ayo Tebalkan Huruf"', exp2_role: 'Perancang Konsep & Desain Level', exp2_desc: 'Merancang ide, tampilan, dan alur level game edukasi untuk anak PAUD. Berkolaborasi dengan bantuan AI untuk logika kode dan melakukan pengujian fitur.',
       exp3_title: 'Juara 3 liga futsal', exp3_role: 'Pemain', exp3_desc: 'Menjuarai liga futsal tingkat club dengan performa yang baik dan kolaborasi tim yang kuat.',
-      contact_aria: 'Kontak', contact_title: 'Kontak', contact_subtitle: 'Hubungi saya melalui kontak profesional di bawah ini atau kirim pesan lewat formulir.',
-      contact_info_title: 'Informasi Kontak', contact_scratch_project: 'Ayo Tebalkan Huruf',
-      contact_form_title: 'Kirim Pesan',
+
+      contact_aria: 'Kontak',
+      eyebrow_contact: 'Kontak',
+      contact_title: 'Kontak', contact_subtitle: 'Hubungi saya melalui kontak profesional di bawah ini atau kirim pesan lewat formulir.',
+      contact_info_title: 'Informasi Kontak', contact_lead: 'Saya terbuka untuk diskusi seputar web, UI, dan proyek belajar.', contact_scratch_project: 'Ayo Tebalkan Huruf',
+      contact_form_title: 'Kirim Pesan', form_badge: 'Pesan Cepat',
       form_name_label: 'Nama', form_name_placeholder: 'Nama kamu',
       form_email_label: 'Email', form_email_placeholder: 'nama@email.com',
       form_message_label: 'Pesan', form_message_placeholder: 'Tulis pesan kamu...',
-      form_submit: 'Kirim Pesan',
+      form_submit: 'Kirim Pesan', form_hint: 'Pesan akan dibuka di aplikasi email Anda.',
       form_name_error: 'Nama minimal 2 karakter.', form_email_required: 'Email wajib diisi.', form_email_invalid: 'Format email tidak valid.',
       form_message_error: 'Pesan minimal 10 karakter agar jelas.', form_invalid: 'Periksa kembali input yang ditandai.',
       form_success: 'Pesan valid. Membuka aplikasi email Anda...',
@@ -92,14 +133,26 @@
       menu_close: 'Close navigation menu',
       nav_home: 'HOME', nav_about: 'ABOUT', nav_skills: 'SKILLS', nav_projects: 'PROJECTS', nav_experience: 'EXPERIENCE', nav_contact: 'CONTACT',
       home_aria: 'Home',
+      hero_badge: 'Ready to Learn & Collaborate',
       hero_eyebrow: 'PPLG Student Portfolio',
       hero_role: 'Front-End Web Developer / PPLG Student',
       hero_intro: 'I am a Grade X PPLG A student at SMK Negeri 2 Banjarmasin, currently learning web and game development. I enjoy building clean, easy-to-use, and useful interfaces for users.',
+      hero_fact_location: 'Banjarmasin, Indonesia',
+      hero_fact_focus: 'Front-End & UI',
+      hero_fact_level: 'Grade X PPLG A',
+      hero_facts_aria: 'Profile summary',
+      hero_stats_aria: 'At a glance',
       hero_cta_projects: 'View Projects',
       hero_cta_contact: 'Contact Me',
+      stat_projects: 'Completed Projects',
+      stat_skills: 'Skill Categories',
+      stat_journey: 'Learning Journey',
       profile_alt: 'Photo of Muhammad Rakha',
       profile_caption: 'X PPLG A · SMKN 2 Banjarmasin',
+      hero_chip: 'Currently learning',
+
       about_aria: 'About me',
+      eyebrow_about: 'About',
       about_title: 'About Me',
       about_subtitle: 'A short profile, educational background, and my development direction in technology.',
       about_profile_title: 'Short Profile',
@@ -110,35 +163,62 @@
       about_class_label: 'Class', about_class_value: 'X PPLG A',
       about_interest_label: 'Tech Interests', about_interest_value: 'Front-End Web, UI, Educational Games',
       about_goal_label: 'Career Goal', about_goal_value: 'To become a Front-End Web Developer who builds useful digital products',
-      skills_aria: 'Skills', skills_title: 'Skills', skills_subtitle: 'Technical and soft skills I am realistically learning and developing.',
-      skills_tech_title: 'Technical Skills', skills_soft_title: 'Soft Skills',
-      skills_tech_aria: 'Technical skills list', skills_soft_aria: 'Soft skills list',
-      skill_js: 'Basic JavaScript', skill_git: 'Basic Git & GitHub', skill_responsive: 'Basic Responsive Layout',
+
+      skills_aria: 'Skills',
+      eyebrow_skills: 'Skills',
+      skills_title: 'Tech Stack & Skills',
+      skills_subtitle: 'Technical and soft skills I am realistically learning and developing.',
+      skills_category_frontend: 'Front-End',
+      skills_category_tools: 'Tools & Workflow',
+      skills_category_creative: 'Creative & Games',
+      skills_category_soft: 'Soft Skills',
+      skills_frontend_aria: 'Front-end skills',
+      skills_tools_aria: 'Tools and workflow skills',
+      skills_creative_aria: 'Creative and game skills',
+      skills_soft_aria: 'Soft skills list',
+      skill_js: 'Basic JavaScript',
+      skill_responsive: 'Basic Responsive Layout',
+      skill_git: 'Basic Git & GitHub',
+      skill_devtools: 'Browser DevTools',
+      skill_vercel: 'Basic Vercel Deployment',
+      skill_level_design: 'Level Design',
+      skill_educational_game: 'Educational Games',
       skill_communication: 'Communication', skill_teamwork: 'Teamwork', skill_learning: 'Willingness to Learn', skill_time: 'Basic Time Management', skill_problem: 'Basic Problem Solving', skill_responsibility: 'Responsibility',
       skills_note: 'Note: The skills above reflect abilities I am currently learning and continuously improving.',
-      projects_aria: 'Projects', projects_title: 'My Projects', projects_subtitle: 'Some projects I have worked on. Use filters or search to find a project.',
+
+      projects_aria: 'Projects',
+      eyebrow_projects: 'Works',
+      projects_title: 'Selected Works',
+      projects_subtitle: 'A selection of projects I have worked on. Use search or filters to explore them.',
       projects_search_label: 'Search projects', projects_search_placeholder: 'Search by name, technology, or feature...',
       projects_filter_label: 'Filter category', projects_filter_aria: 'Project category filter',
       filter_all: 'All', filter_web: 'Web', filter_game: 'Game',
       project_detail_btn: 'Project Details', project_empty: 'No projects match your filter or search.',
       project_tech: 'Technology', project_role: 'Role',
       modal_close: 'Close project details',
+      modal_gallery: 'Project Gallery',
       modal_background: 'Background / Problem', modal_need: 'Need', modal_goal: 'Goal',
       modal_tech_role: 'Technology & Role', modal_tech: 'Technology', modal_role: 'Personal role',
       modal_features: 'Key Features', modal_process: 'Development Process', modal_challenge_solution: 'Challenges & Solutions',
       modal_challenge: 'Challenge', modal_solution: 'Solution', modal_result_learning: 'Results & Learning',
       modal_result: 'Result', modal_learning: 'Learning', modal_links: 'Links', modal_no_links: 'No links available for this project yet.',
-      experience_aria: 'Experience', experience_title: 'Experience', experience_subtitle: 'Learning experiences, projects, and activities relevant to my development.',
+
+      experience_aria: 'Experience',
+      eyebrow_experience: 'Experience',
+      experience_title: 'Experience', experience_subtitle: 'Learning experiences, projects, and activities relevant to my development.',
       exp1_title: 'PPLG Education - SMK Negeri 2 Banjarmasin', exp1_role: 'Grade X PPLG A Student', exp1_desc: 'Learning programming basics, logic, website creation, and game development. Actively working on practical assignments and learning projects.',
       exp2_title: 'Educational Game Project "Ayo Tebalkan Huruf"', exp2_role: 'Concept & Level Designer', exp2_desc: 'Designed the idea, visuals, and level flow for an educational game for preschool children. Collaborated with AI assistance for code logic and tested features.',
       exp3_title: '3rd Place Futsal League', exp3_role: 'Player', exp3_desc: 'Won 3rd place in a club-level futsal league with good performance and strong teamwork.',
-      contact_aria: 'Contact', contact_title: 'Contact', contact_subtitle: 'Reach me through the professional contacts below or send a message through the form.',
-      contact_info_title: 'Contact Information', contact_scratch_project: 'Ayo Tebalkan Huruf',
-      contact_form_title: 'Send Message',
+
+      contact_aria: 'Contact',
+      eyebrow_contact: 'Contact',
+      contact_title: 'Contact', contact_subtitle: 'Reach me through the professional contacts below or send a message through the form.',
+      contact_info_title: 'Contact Information', contact_lead: 'I am open to discussions about web, UI, and learning projects.', contact_scratch_project: 'Ayo Tebalkan Huruf',
+      contact_form_title: 'Send Message', form_badge: 'Quick Message',
       form_name_label: 'Name', form_name_placeholder: 'Your name',
       form_email_label: 'Email', form_email_placeholder: 'name@email.com',
       form_message_label: 'Message', form_message_placeholder: 'Write your message...',
-      form_submit: 'Send Message',
+      form_submit: 'Send Message', form_hint: 'Your message will open in your email app.',
       form_name_error: 'Name must be at least 2 characters.', form_email_required: 'Email is required.', form_email_invalid: 'Invalid email format.',
       form_message_error: 'Message must be at least 10 characters for clarity.', form_invalid: 'Please check the highlighted inputs.',
       form_success: 'Message is valid. Opening your email app...',
@@ -151,6 +231,9 @@
   };
 
   function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.id[key] || key; }
+  function linkLabel(link) {
+    return typeof link.label === 'object' ? (link.label[currentLang] || link.label.id) : link.label;
+  }
 
   const projects = [
     {
@@ -196,8 +279,11 @@
     },
     {
       id: 'pricelist-restoran',
-      image: 'assets/images/1000179089.jpg',
-      visualClass: 'visual-portrait',
+      image: 'assets/images/Screenshot 2026-12-01 133146.png',
+      gallery: [
+        'assets/images/1000179089.jpg',
+        'assets/images/menu resto.jpg'
+      ],
       visualText: 'Latihan HTML & CSS',
       tech: ['HTML', 'CSS'],
       links: [
@@ -287,12 +373,10 @@
 
   function getProject(p) { return { ...p, ...(p.i18n[currentLang] || p.i18n.id) }; }
 
-  const langToggle = document.getElementById('lang-toggle');
-
   function applyTheme(theme) {
     const isLight = theme === 'light';
     body.classList.toggle('light-mode', isLight);
-    if (themeIcon) themeIcon.textContent = isLight ? '☀️' : '🌙';
+    if (themeIcon) themeIcon.textContent = isLight ? '☀' : '☾';
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', isLight ? t('theme_to_dark') : t('theme_to_light'));
       themeToggle.setAttribute('title', isLight ? t('theme_light_active') : t('theme_dark_active'));
@@ -325,18 +409,18 @@
 
   document.addEventListener('click', (e) => {
     if (!navMenu || !menuToggle) return;
-    if (window.innerWidth > 820) return;
+    if (window.innerWidth > 900) return;
     if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
   });
 
   navLinks.forEach((link) => link.addEventListener('click', closeMenu));
 
-  function updateBackToTop() {
-    if (!backToTop) return;
-    backToTop.classList.toggle('visible', window.scrollY > 500);
+  function updateOnScroll() {
+    if (backToTop) backToTop.classList.toggle('visible', window.scrollY > 500);
+    navShell?.classList.toggle('is-scrolled', window.scrollY > 20);
   }
 
-  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
   backToTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   });
@@ -366,6 +450,7 @@
   let activeFilter = 'all';
   let searchTerm = '';
   let lastFocus = null;
+  let currentModalProjectId = null;
 
   function getFilteredProjects() {
     return projects.map(getProject).filter((project) => {
@@ -381,6 +466,9 @@
     const visual = project.image
       ? `<img src="${project.image}" alt="${project.title}" loading="lazy">`
       : `<span>${project.visualText}</span>`;
+    const liveLink = project.links?.length
+      ? `<a class="project-live" href="${project.links[0].url}" target="_blank" rel="noopener noreferrer">${linkLabel(project.links[0])} <span aria-hidden="true">↗</span></a>`
+      : '';
     return `
       <article class="project-card" data-category="${project.category}">
         <div class="project-visual${visualClass}">${visual}</div>
@@ -394,7 +482,10 @@
             <li><strong>${t('project_tech')}:</strong> ${project.tech.join(', ')}</li>
             <li><strong>${t('project_role')}:</strong> ${project.role}</li>
           </ul>
-          <button class="btn btn-outline btn-sm" type="button" data-project-id="${project.id}">${t('project_detail_btn')}</button>
+          <div class="project-card-footer">
+            <button class="btn btn-outline btn-sm" type="button" data-project-id="${project.id}">${t('project_detail_btn')} <span aria-hidden="true">→</span></button>
+            ${liveLink}
+          </div>
         </div>
       </article>
     `;
@@ -425,21 +516,27 @@
     renderProjects();
   });
 
-  let currentModalProjectId = null;
-
   function openModal(projectId) {
     const raw = projects.find((p) => p.id === projectId);
     if (!raw || !modal || !modalContent) return;
     const project = getProject(raw);
     currentModalProjectId = projectId;
     lastFocus = document.activeElement;
+
     const links = project.links.length
-      ? `<ul>${project.links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener noreferrer">${typeof l.label === 'object' ? (l.label[currentLang] || l.label.id) : l.label}</a></li>`).join('')}</ul>`
+      ? `<ul>${project.links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener noreferrer">${linkLabel(l)} <span aria-hidden="true">↗</span></a></li>`).join('')}</ul>`
       : `<p>${t('modal_no_links')}</p>`;
 
     const modalImageClass = project.visualClass ? ` ${project.visualClass}` : '';
     const modalImage = project.image
       ? `<div class="modal-hero-image${modalImageClass}"><img src="${project.image}" alt="${project.title}"></div>`
+      : '';
+
+    const gallery = project.gallery?.length
+      ? `<section class="modal-gallery-section">
+           <h4>${t('modal_gallery')}</h4>
+           <div class="modal-gallery">${project.gallery.map((src, i) => `<figure><img src="${src}" alt="${project.title} ${i + 1}" loading="lazy"></figure>`).join('')}</div>
+         </section>`
       : '';
 
     modalContent.innerHTML = `
@@ -454,6 +551,7 @@
         <section><h4>${t('modal_process')}</h4><p>${project.detail.process}</p></section>
         <section><h4>${t('modal_challenge_solution')}</h4><p><strong>${t('modal_challenge')}:</strong> ${project.detail.challenge}</p><p><strong>${t('modal_solution')}:</strong> ${project.detail.solution}</p></section>
         <section><h4>${t('modal_result_learning')}</h4><p><strong>${t('modal_result')}:</strong> ${project.detail.result}</p><p><strong>${t('modal_learning')}:</strong> ${project.detail.learning}</p></section>
+        ${gallery}
         <section><h4>${t('modal_links')}</h4>${links}</section>
       </div>
     `;
@@ -577,7 +675,6 @@
       langToggle.setAttribute('title', t('lang_toggle_title'));
     }
 
-    // theme labels depend on current theme + lang
     const isLight = body.classList.contains('light-mode');
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', isLight ? t('theme_to_dark') : t('theme_to_light'));
@@ -592,13 +689,12 @@
     if (currentModalProjectId && modal?.classList.contains('open')) {
       const id = currentModalProjectId;
       const focusEl = modal.querySelector('.modal-close');
-      openModal(id); // re-render modal content in new language
+      openModal(id);
       focusEl?.focus();
     }
 
-    // refresh form status/errors in selected language if present
     const hasStatus = status && status.textContent.trim();
-    const hasErrors = ['name-error','email-error','message-error'].some((id) => document.getElementById(id)?.textContent.trim());
+    const hasErrors = ['name-error', 'email-error', 'message-error'].some((id) => document.getElementById(id)?.textContent.trim());
     if (hasStatus || hasErrors) validateContactForm(status.classList.contains('success'));
   }
 
@@ -608,5 +704,5 @@
 
   initTheme();
   applyLanguage(currentLang);
-  updateBackToTop();
+  updateOnScroll();
 })();

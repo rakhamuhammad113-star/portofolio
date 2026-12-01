@@ -10,58 +10,82 @@
 <body>
   <a class="skip-link" href="#main" data-i18n="skip_link">Lewati ke konten utama</a>
 
-  <header class="site-header">
-    <div class="container nav-wrap">
+  <!-- FLOATING NAVBAR -->
+  <header class="floating-header">
+    <div class="nav-shell" id="nav-shell">
       <a class="brand" href="#home" aria-label="Beranda Muhammad Rakha" data-i18n-aria-label="brand_aria">Rakha<span>.</span></a>
 
-      <nav aria-label="Navigasi utama" data-i18n-aria-label="nav_aria">
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi" data-i18n-aria-label="menu_open">
-          <span></span><span></span><span></span>
-        </button>
-        <div class="nav-menu" id="nav-menu">
-          <a class="nav-link active" href="#home" data-i18n="nav_home">HOME</a>
-          <a class="nav-link" href="#about" data-i18n="nav_about">ABOUT</a>
-          <a class="nav-link" href="#skills" data-i18n="nav_skills">SKILLS</a>
-          <a class="nav-link" href="#projects" data-i18n="nav_projects">PROJECTS</a>
-          <a class="nav-link" href="#experience" data-i18n="nav_experience">EXPERIENCE</a>
-          <a class="nav-link" href="#contact" data-i18n="nav_contact">CONTACT</a>
-        </div>
+      <nav class="nav-menu" id="nav-menu" aria-label="Navigasi utama" data-i18n-aria-label="nav_aria">
+        <a class="nav-link active" href="#home" data-i18n="nav_home">HOME</a>
+        <a class="nav-link" href="#about" data-i18n="nav_about">ABOUT</a>
+        <a class="nav-link" href="#skills" data-i18n="nav_skills">SKILLS</a>
+        <a class="nav-link" href="#projects" data-i18n="nav_projects">PROJECTS</a>
+        <a class="nav-link" href="#experience" data-i18n="nav_experience">EXPERIENCE</a>
+        <a class="nav-link" href="#contact" data-i18n="nav_contact">CONTACT</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English" title="English">EN</button>
-        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Aktifkan mode terang" title="Mode gelap aktif">
-          <span class="theme-icon" aria-hidden="true">🌙</span>
+        <button class="nav-icon lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English" title="English">EN</button>
+        <button class="nav-icon theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode terang" title="Mode gelap aktif">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi" data-i18n-aria-label="menu_open">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- HOME -->
+    <!-- HOME / HERO -->
     <section class="section hero" id="home" aria-label="Beranda" data-i18n-aria-label="home_aria">
       <div class="container hero-grid">
         <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_badge">Siap Belajar &amp; Berkolaborasi</span>
+          </div>
+
           <p class="eyebrow" data-i18n="hero_eyebrow">Portofolio Siswa PPLG</p>
-          <h1>Muhammad Rakha</h1>
+          <h1>Muhammad <span class="accent">Rakha.</span></h1>
           <p class="hero-role" data-i18n="hero_role">Front-End Web Developer / Pelajar PPLG</p>
           <p class="hero-intro" data-i18n="hero_intro">
             Saya siswa kelas X PPLG A di SMK Negeri 2 Banjarmasin yang sedang mempelajari pengembangan web dan gim.
             Saya senang membuat tampilan yang rapi, mudah digunakan, dan bermanfaat bagi pengguna.
           </p>
+
+          <ul class="hero-facts" aria-label="Ringkasan profil" data-i18n-aria-label="hero_facts_aria">
+            <li><span class="fact-icon" aria-hidden="true">⌖</span><span data-i18n="hero_fact_location">Banjarmasin, Indonesia</span></li>
+            <li><span class="fact-icon" aria-hidden="true">◎</span><span data-i18n="hero_fact_focus">Front-End &amp; UI</span></li>
+            <li><span class="fact-icon" aria-hidden="true">◈</span><span data-i18n="hero_fact_level">Kelas X PPLG A</span></li>
+          </ul>
+
           <div class="hero-actions">
             <a class="btn btn-primary" href="#projects" data-i18n="hero_cta_projects">Lihat Projects</a>
             <a class="btn btn-outline" href="#contact" data-i18n="hero_cta_contact">Hubungi Saya</a>
           </div>
+
+          <div class="hero-stats" aria-label="Ringkasan angka" data-i18n-aria-label="hero_stats_aria">
+            <div class="stat"><strong>03</strong><span data-i18n="stat_projects">Proyek Selesai</span></div>
+            <div class="stat"><strong>04</strong><span data-i18n="stat_skills">Kategori Skill</span></div>
+            <div class="stat"><strong>2026</strong><span data-i18n="stat_journey">Perjalanan Belajar</span></div>
+          </div>
         </div>
+
         <div class="hero-visual">
           <figure class="profile-card">
-            <img src="assets/images/foto.jpg" alt="Foto Muhammad Rakha" width="560" height="700" loading="eager" data-i18n-alt="profile_alt">
+            <div class="profile-frame">
+              <img src="assets/images/foto.jpg" alt="Foto Muhammad Rakha" width="560" height="840" loading="eager" data-i18n-alt="profile_alt">
+            </div>
             <figcaption class="profile-caption">
               <strong>Muhammad Rakha</strong>
               <span data-i18n="profile_caption">X PPLG A · SMKN 2 Banjarmasin</span>
             </figcaption>
           </figure>
+          <div class="floating-chip">
+            <span><span class="chip-dot" aria-hidden="true"></span> <span data-i18n="hero_chip">Sedang belajar</span></span>
+            <strong>HTML · CSS · JavaScript</strong>
+          </div>
         </div>
       </div>
     </section>
@@ -70,60 +94,97 @@
     <section class="section section-alt" id="about" aria-label="Tentang saya" data-i18n-aria-label="about_aria">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">About</p>
+          <p class="eyebrow" data-i18n="eyebrow_about">Tentang</p>
           <h2 data-i18n="about_title">Tentang Saya</h2>
           <p data-i18n="about_subtitle">Profil singkat, latar belakang pendidikan, dan arah pengembangan diri saya di bidang teknologi.</p>
         </div>
+
         <div class="about-grid">
-          <article class="card">
-            <h3 data-i18n="about_profile_title">Profil Singkat</h3>
-            <p data-i18n="about_profile_p1">
-              Saya adalah pelajar jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) yang memiliki minat pada front-end web development.
-              Saya menikmati proses merancang antarmuka, menyusun struktur halaman, dan mengubah ide menjadi tampilan yang bisa digunakan.
-            </p>
-            <p data-i18n="about_profile_p2">
-              Saat ini saya terus belajar dasar-dasar HTML, CSS, JavaScript, serta penggunaan tools pendukung untuk membangun proyek web dan game edukasi.
-              Saya terbiasa belajar dari praktik langsung, mencoba, memperbaiki, dan mengevaluasi hasil karya.
-            </p>
-          </article>
-          <article class="card">
-            <h3 data-i18n="about_info_title">Informasi</h3>
-            <ul class="info-list">
-              <li><span data-i18n="about_edu_label">Pendidikan</span><strong data-i18n="about_edu_value">SMK Negeri 2 Banjarmasin - PPLG</strong></li>
-              <li><span data-i18n="about_class_label">Kelas</span><strong data-i18n="about_class_value">X PPLG A</strong></li>
-              <li><span data-i18n="about_interest_label">Minat Teknologi</span><strong data-i18n="about_interest_value">Front-End Web, UI, Game Edukasi</strong></li>
-              <li><span data-i18n="about_goal_label">Tujuan Karier</span><strong data-i18n="about_goal_value">Menjadi Front-End Web Developer yang mampu membuat produk digital bermanfaat</strong></li>
-            </ul>
-          </article>
+          <figure class="card about-photo">
+            <img src="assets/images/foto.jpg" alt="Foto Muhammad Rakha" width="560" height="840" loading="lazy" data-i18n-alt="profile_alt">
+            <figcaption>
+              <strong>Muhammad Rakha</strong>
+              <span data-i18n="profile_caption">X PPLG A · SMKN 2 Banjarmasin</span>
+            </figcaption>
+            <div class="photo-tags" aria-hidden="true">
+              <span>UI</span><span>Front-End</span><span>Game</span>
+            </div>
+          </figure>
+
+          <div class="about-details">
+            <article class="card">
+              <h3 data-i18n="about_profile_title">Profil Singkat</h3>
+              <p data-i18n="about_profile_p1">
+                Saya adalah pelajar jurusan Pengembangan Perangkat Lunak dan Gim (PPLG) yang memiliki minat pada front-end web development.
+                Saya menikmati proses merancang antarmuka, menyusun struktur halaman, dan mengubah ide menjadi tampilan yang bisa digunakan.
+              </p>
+              <p data-i18n="about_profile_p2">
+                Saat ini saya terus belajar dasar-dasar HTML, CSS, JavaScript, serta penggunaan tools pendukung untuk membangun proyek web dan game edukasi.
+                Saya terbiasa belajar dari praktik langsung, mencoba, memperbaiki, dan mengevaluasi hasil karya.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3 data-i18n="about_info_title">Informasi</h3>
+              <ul class="info-list">
+                <li><span data-i18n="about_edu_label">Pendidikan</span><strong data-i18n="about_edu_value">SMK Negeri 2 Banjarmasin - PPLG</strong></li>
+                <li><span data-i18n="about_class_label">Kelas</span><strong data-i18n="about_class_value">X PPLG A</strong></li>
+                <li><span data-i18n="about_interest_label">Minat Teknologi</span><strong data-i18n="about_interest_value">Front-End Web, UI, Game Edukasi</strong></li>
+                <li><span data-i18n="about_goal_label">Tujuan Karier</span><strong data-i18n="about_goal_value">Menjadi Front-End Web Developer yang mampu membuat produk digital bermanfaat</strong></li>
+              </ul>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- SKILLS / TECH STACK -->
     <section class="section" id="skills" aria-label="Keahlian" data-i18n-aria-label="skills_aria">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Skills</p>
-          <h2 data-i18n="skills_title">Keahlian</h2>
+          <p class="eyebrow" data-i18n="eyebrow_skills">Keahlian</p>
+          <h2 data-i18n="skills_title">Tech Stack &amp; Skills</h2>
           <p data-i18n="skills_subtitle">Kemampuan teknis dan nonteknis yang sedang saya pelajari dan kembangkan secara realistis.</p>
         </div>
+
         <div class="skills-grid">
-          <article class="card">
-            <h3 data-i18n="skills_tech_title">Skill Teknis</h3>
-            <ul class="tag-list" aria-label="Daftar skill teknis" data-i18n-aria-label="skills_tech_aria">
+          <article class="card skill-card">
+            <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3 data-i18n="skills_category_frontend">Front-End</h3>
+            <ul class="tag-list" aria-label="Skill front-end" data-i18n-aria-label="skills_frontend_aria">
               <li>HTML</li>
               <li>CSS</li>
               <li data-i18n="skill_js">JavaScript Dasar</li>
-              <li data-i18n="skill_git">Git &amp; GitHub Dasar</li>
-              <li>VS Code</li>
-              <li>Scratch</li>
-              <li>TurboWarp</li>
               <li data-i18n="skill_responsive">Responsive Layout Dasar</li>
             </ul>
           </article>
-          <article class="card">
-            <h3 data-i18n="skills_soft_title">Skill Nonteknis</h3>
-            <ul class="tag-list" aria-label="Daftar skill nonteknis" data-i18n-aria-label="skills_soft_aria">
+
+          <article class="card skill-card">
+            <span class="skill-icon" aria-hidden="true">{ }</span>
+            <h3 data-i18n="skills_category_tools">Tools &amp; Workflow</h3>
+            <ul class="tag-list" aria-label="Skill tools dan workflow" data-i18n-aria-label="skills_tools_aria">
+              <li>VS Code</li>
+              <li data-i18n="skill_git">Git &amp; GitHub Dasar</li>
+              <li data-i18n="skill_devtools">Browser DevTools</li>
+              <li data-i18n="skill_vercel">Deploy Vercel (Dasar)</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-icon" aria-hidden="true">◇</span>
+            <h3 data-i18n="skills_category_creative">Kreatif &amp; Game</h3>
+            <ul class="tag-list" aria-label="Skill kreatif dan game" data-i18n-aria-label="skills_creative_aria">
+              <li>Scratch</li>
+              <li>TurboWarp</li>
+              <li data-i18n="skill_level_design">Desain Level</li>
+              <li data-i18n="skill_educational_game">Game Edukasi</li>
+            </ul>
+          </article>
+
+          <article class="card skill-card">
+            <span class="skill-icon" aria-hidden="true">◉</span>
+            <h3 data-i18n="skills_category_soft">Soft Skills</h3>
+            <ul class="tag-list" aria-label="Daftar soft skill" data-i18n-aria-label="skills_soft_aria">
               <li data-i18n="skill_communication">Komunikasi</li>
               <li data-i18n="skill_teamwork">Kerja Tim</li>
               <li data-i18n="skill_learning">Mau Belajar</li>
@@ -131,19 +192,20 @@
               <li data-i18n="skill_problem">Problem Solving Dasar</li>
               <li data-i18n="skill_responsibility">Tanggung Jawab</li>
             </ul>
-            <p class="muted-note" data-i18n="skills_note">Catatan: Skill di atas mencerminkan kemampuan yang sedang saya pelajari dan terus saya tingkatkan.</p>
           </article>
         </div>
+
+        <p class="muted-note skills-note" data-i18n="skills_note">Catatan: Skill di atas mencerminkan kemampuan yang sedang saya pelajari dan terus saya tingkatkan.</p>
       </div>
     </section>
 
-    <!-- PROJECTS -->
+    <!-- SELECTED WORKS / PROJECTS -->
     <section class="section section-alt" id="projects" aria-label="Proyek" data-i18n-aria-label="projects_aria">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Projects</p>
-          <h2 data-i18n="projects_title">Proyek Saya</h2>
-          <p data-i18n="projects_subtitle">Beberapa proyek yang pernah saya kerjakan. Gunakan filter atau pencarian untuk menemukan proyek.</p>
+          <p class="eyebrow" data-i18n="eyebrow_projects">Karya</p>
+          <h2 data-i18n="projects_title">Karya Pilihan</h2>
+          <p data-i18n="projects_subtitle">Beberapa proyek pilihan yang pernah saya kerjakan. Gunakan pencarian atau filter untuk menjelajahi.</p>
         </div>
 
         <div class="project-controls">
@@ -152,7 +214,7 @@
             <input type="search" id="project-search" name="project-search" placeholder="Cari nama, teknologi, atau fitur..." autocomplete="off" data-i18n-placeholder="projects_search_placeholder">
           </div>
           <div class="field">
-            <label data-i18n="projects_filter_label">Filter kategori</label>
+            <span class="field-label" data-i18n="projects_filter_label">Filter kategori</span>
             <div class="filter-group" role="group" aria-label="Filter kategori proyek" data-i18n-aria-label="projects_filter_aria">
               <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-i18n="filter_all">Semua</button>
               <button class="filter-btn" type="button" data-filter="web" aria-pressed="false" data-i18n="filter_web">Web</button>
@@ -171,14 +233,15 @@
     <section class="section" id="experience" aria-label="Pengalaman" data-i18n-aria-label="experience_aria">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Experience</p>
+          <p class="eyebrow" data-i18n="eyebrow_experience">Pengalaman</p>
           <h2 data-i18n="experience_title">Pengalaman</h2>
           <p data-i18n="experience_subtitle">Pengalaman belajar, proyek, dan aktivitas yang relevan dengan pengembangan diri saya.</p>
         </div>
+
         <div class="timeline">
           <article class="timeline-item">
             <div class="timeline-period">2026</div>
-            <div>
+            <div class="timeline-card">
               <h3 data-i18n="exp1_title">Pendidikan PPLG - SMK Negeri 2 Banjarmasin</h3>
               <p class="timeline-role" data-i18n="exp1_role">Siswa Kelas X PPLG A</p>
               <p data-i18n="exp1_desc">Mempelajari dasar pemrograman, logika, pembuatan website, dan pengembangan gim. Aktif mengerjakan tugas praktik dan proyek pembelajaran.</p>
@@ -186,7 +249,7 @@
           </article>
           <article class="timeline-item">
             <div class="timeline-period">2026</div>
-            <div>
+            <div class="timeline-card">
               <h3 data-i18n="exp2_title">Proyek Game Edukasi "Ayo Tebalkan Huruf"</h3>
               <p class="timeline-role" data-i18n="exp2_role">Perancang Konsep &amp; Desain Level</p>
               <p data-i18n="exp2_desc">Merancang ide, tampilan, dan alur level game edukasi untuk anak PAUD. Berkolaborasi dengan bantuan AI untuk logika kode dan melakukan pengujian fitur.</p>
@@ -194,7 +257,7 @@
           </article>
           <article class="timeline-item">
             <div class="timeline-period">2026</div>
-            <div>
+            <div class="timeline-card">
               <h3 data-i18n="exp3_title">Juara 3 liga futsal</h3>
               <p class="timeline-role" data-i18n="exp3_role">Pemain</p>
               <p data-i18n="exp3_desc">Menjuarai liga futsal tingkat club dengan performa yang baik dan kolaborasi tim yang kuat.</p>
@@ -208,28 +271,33 @@
     <section class="section section-alt" id="contact" aria-label="Kontak" data-i18n-aria-label="contact_aria">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Contact</p>
+          <p class="eyebrow" data-i18n="eyebrow_contact">Kontak</p>
           <h2 data-i18n="contact_title">Kontak</h2>
           <p data-i18n="contact_subtitle">Hubungi saya melalui kontak profesional di bawah ini atau kirim pesan lewat formulir.</p>
         </div>
+
         <div class="contact-grid">
-          <aside class="card">
+          <aside class="card contact-info-card">
             <h3 data-i18n="contact_info_title">Informasi Kontak</h3>
+            <p class="contact-lead" data-i18n="contact_lead">Saya terbuka untuk diskusi seputar web, UI, dan proyek belajar.</p>
             <ul class="contact-links">
               <li>
                 <a href="mailto:rakhamuhammad113@gmail.com">
+                  <span class="contact-icon" aria-hidden="true">@</span>
                   <strong>Email</strong>
                   <span>rakhamuhammad113@gmail.com</span>
                 </a>
               </li>
               <li>
                 <a href="https://github.com/rakhamuhammad113-star" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-icon" aria-hidden="true">⌘</span>
                   <strong>GitHub</strong>
                   <span>github.com/rakhamuhammad113-star</span>
                 </a>
               </li>
               <li>
                 <a href="https://scratch.mit.edu/projects/1381673250" target="_blank" rel="noopener noreferrer">
+                  <span class="contact-icon" aria-hidden="true">▦</span>
                   <strong>Scratch</strong>
                   <span data-i18n="contact_scratch_project">Ayo Tebalkan Huruf</span>
                 </a>
@@ -237,8 +305,12 @@
             </ul>
           </aside>
 
-          <div class="card">
-            <h3 data-i18n="contact_form_title">Kirim Pesan</h3>
+          <div class="card contact-form-card">
+            <div class="form-card-head">
+              <span class="form-badge" data-i18n="form_badge">Pesan Cepat</span>
+              <h3 data-i18n="contact_form_title">Kirim Pesan</h3>
+            </div>
+
             <form id="contact-form" novalidate>
               <div class="form-grid">
                 <div class="field">
@@ -251,12 +323,15 @@
                   <input type="email" id="email" name="email" autocomplete="email" required placeholder="nama@email.com" data-i18n-placeholder="form_email_placeholder">
                   <span class="field-error" id="email-error" aria-live="polite"></span>
                 </div>
-                <div class="field">
+                <div class="field field-full">
                   <label for="message" data-i18n="form_message_label">Pesan</label>
                   <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Tulis pesan kamu..." data-i18n-placeholder="form_message_placeholder"></textarea>
                   <span class="field-error" id="message-error" aria-live="polite"></span>
                 </div>
-                <button class="btn btn-primary" type="submit" data-i18n="form_submit">Kirim Pesan</button>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" data-i18n="form_submit">Kirim Pesan</button>
+                  <p class="form-hint" data-i18n="form_hint">Pesan akan dibuka di aplikasi email Anda.</p>
+                </div>
                 <p class="form-status" id="form-status" aria-live="polite"></p>
               </div>
             </form>
@@ -268,6 +343,7 @@
 
   <footer class="site-footer">
     <div class="container footer-wrap">
+      <div class="footer-brand">Rakha<span>.</span></div>
       <p>&copy; <span id="year"></span> Muhammad Rakha. <span data-i18n="footer_text">Dibuat dengan HTML, CSS, dan JavaScript.</span></p>
       <div class="footer-links" aria-label="Tautan footer" data-i18n-aria-label="footer_aria">
         <a href="#home" data-i18n="footer_home">Home</a>
