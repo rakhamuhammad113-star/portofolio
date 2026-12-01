@@ -279,7 +279,7 @@
     },
     {
       id: 'pricelist-restoran',
-      image: 'assets/images/Screenshot 2026-12-01 133146.png',
+      image: 'assets/images/1000179089.jpg',
       gallery: [
         'assets/images/1000179089.jpg',
         'assets/images/menu resto.jpg'
