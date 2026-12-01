@@ -63,7 +63,7 @@
       modal_tech_role: 'Teknologi & Peran', modal_tech: 'Teknologi', modal_role: 'Peran pribadi',
       modal_features: 'Fitur Utama', modal_process: 'Proses Pengerjaan', modal_challenge_solution: 'Tantangan & Solusi',
       modal_challenge: 'Tantangan', modal_solution: 'Solusi', modal_result_learning: 'Hasil & Pembelajaran',
-      modal_result: 'Hasil', modal_learning: 'Pembelajaran', modal_links: 'Tautan', modal_no_links: 'Tautan demo/source belum tersedia. Tambahkan jika proyek sudah dipublikasikan.',
+      modal_result: 'Hasil', modal_learning: 'Pembelajaran', modal_links: 'Tautan', modal_no_links: 'Belum ada tautan untuk proyek ini.',
       experience_aria: 'Pengalaman', experience_title: 'Pengalaman', experience_subtitle: 'Pengalaman belajar, proyek, dan aktivitas yang relevan dengan pengembangan diri saya.',
       exp1_title: 'Pendidikan PPLG - SMK Negeri 2 Banjarmasin', exp1_role: 'Siswa Kelas X PPLG A', exp1_desc: 'Mempelajari dasar pemrograman, logika, pembuatan website, dan pengembangan gim. Aktif mengerjakan tugas praktik dan proyek pembelajaran.',
       exp2_title: 'Proyek Game Edukasi "Ayo Tebalkan Huruf"', exp2_role: 'Perancang Konsep & Desain Level', exp2_desc: 'Merancang ide, tampilan, dan alur level game edukasi untuk anak PAUD. Berkolaborasi dengan bantuan AI untuk logika kode dan melakukan pengujian fitur.',
@@ -127,7 +127,7 @@
       modal_tech_role: 'Technology & Role', modal_tech: 'Technology', modal_role: 'Personal role',
       modal_features: 'Key Features', modal_process: 'Development Process', modal_challenge_solution: 'Challenges & Solutions',
       modal_challenge: 'Challenge', modal_solution: 'Solution', modal_result_learning: 'Results & Learning',
-      modal_result: 'Result', modal_learning: 'Learning', modal_links: 'Links', modal_no_links: 'Demo/source links are not available yet. Add them when the project is published.',
+      modal_result: 'Result', modal_learning: 'Learning', modal_links: 'Links', modal_no_links: 'No links available for this project yet.',
       experience_aria: 'Experience', experience_title: 'Experience', experience_subtitle: 'Learning experiences, projects, and activities relevant to my development.',
       exp1_title: 'PPLG Education - SMK Negeri 2 Banjarmasin', exp1_role: 'Grade X PPLG A Student', exp1_desc: 'Learning programming basics, logic, website creation, and game development. Actively working on practical assignments and learning projects.',
       exp2_title: 'Educational Game Project "Ayo Tebalkan Huruf"', exp2_role: 'Concept & Level Designer', exp2_desc: 'Designed the idea, visuals, and level flow for an educational game for preschool children. Collaborated with AI assistance for code logic and tested features.',
@@ -200,7 +200,10 @@
       visualClass: 'visual-portrait',
       visualText: 'Latihan HTML & CSS',
       tech: ['HTML', 'CSS'],
-      links: [],
+      links: [
+        { url: 'https://menu-restoran-pi.vercel.app/', label: { id: 'Live Demo', en: 'Live Demo' } },
+        { url: 'https://github.com/rakhamuhammad113-star/Menu-restoran', label: { id: 'Repositori GitHub', en: 'GitHub Repository' } }
+      ],
       i18n: {
         id: {
           title: 'Pricelist Restoran Sederhana', category: 'web', categoryLabel: 'Website',
@@ -237,42 +240,45 @@
       }
     },
     {
-      id: 'portfolio-pplg',
-      image: 'assets/images/foto.jpg',
-      visualText: 'Portofolio Pribadi',
-      tech: ['HTML', 'CSS', 'JavaScript', 'localStorage'],
-      links: [],
+      id: 'nyomotaset',
+      image: 'assets/images/nyomotaset.png',
+      visualText: 'NyomotAset',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      links: [
+        { url: 'https://nyomot-aset.vercel.app/', label: { id: 'Live Demo', en: 'Live Demo' } },
+        { url: 'https://github.com/rakhamuhammad113-star/NyomotAset', label: { id: 'Repositori GitHub', en: 'GitHub Repository' } }
+      ],
       i18n: {
         id: {
-          title: 'Website Portofolio PPLG', category: 'web', categoryLabel: 'Website',
-          summary: 'Website portofolio pribadi untuk menampilkan profil, skill, proyek, pengalaman, dan kontak secara profesional.',
-          problem: 'Siswa PPLG membutuhkan media yang rapi untuk memperkenalkan diri, kemampuan, dan hasil karya kepada guru, teman, atau peluang magang.',
-          goal: 'Membangun portofolio web responsif dengan mode gelap/terang, navigasi jelas, dan detail proyek yang informatif.',
-          role: 'Front-end web developer.',
-          features: ['Dark/Light mode', 'Filter & cari proyek', 'Modal detail proyek', 'Form tervalidasi', 'Responsif'],
+          title: 'NyomotAset', category: 'web', categoryLabel: 'Website',
+          summary: 'Website berbagi aset animasi terbuka untuk siswa animasi Skenda agar dapat mencari dan menggunakan aset dengan mudah.',
+          problem: 'Siswa animasi Skenda sering kesulitan menemukan aset animasi yang siap pakai, rapi, dan mudah diakses untuk kebutuhan belajar maupun proyek.',
+          goal: 'Menyediakan platform web sederhana untuk berbagi dan mengakses aset animasi secara terbuka, sehingga proses belajar dan produksi animasi menjadi lebih efisien.',
+          role: 'Front-end web developer (perancangan antarmuka, implementasi halaman, dan penataan konten aset).',
+          features: ['Katalog aset animasi', 'Tampilan berbasis web yang mudah diakses', 'Informasi aset yang jelas', 'Tautan demo & repositori', 'Desain responsif'],
           detail: {
-            background: 'Website ini dikembangkan sebagai portofolio pribadi berbasis web untuk memenuhi kebutuhan presentasi diri dan karya secara profesional.',
-            process: 'Saya menyusun struktur konten, merancang tampilan gelap/terang, membuat komponen proyek dinamis, lalu menambahkan validasi form dan interaksi JavaScript.',
-            challenge: 'Tantangannya adalah menjaga desain tetap bersih, kontrasnya kuat, dan semua fitur tetap nyaman digunakan di desktop maupun mobile.',
-            solution: 'Saya menggunakan variabel CSS untuk tema, layout responsif, serta JavaScript modular sederhana untuk filter, modal, tema, dan validasi.',
-            result: 'Portofolio memiliki struktur yang jelas, mudah dinavigasi, dan siap diisi dengan data pribadi yang lebih lengkap.',
-            learning: 'Saya belajar menggabungkan struktur, gaya, dan interaksi dalam satu proyek web yang konsisten dan mudah dipelihara.'
+            background: 'NyomotAset dibuat sebagai wadah berbagi aset animasi terbuka yang ditujukan untuk siswa animasi Skenda. Proyek ini berangkat dari kebutuhan akan sumber aset yang mudah ditemukan dan digunakan dalam kegiatan belajar.',
+            process: 'Saya merancang struktur halaman, menyiapkan tampilan katalog aset, lalu mengimplementasikan antarmuka menggunakan HTML, CSS, dan JavaScript. Setelah itu, saya melakukan pengecekan tampilan agar tetap nyaman digunakan di berbagai ukuran layar.',
+            challenge: 'Tantangan utamanya adalah menyusun tampilan aset agar tetap rapi, mudah dijelajahi, dan informatif tanpa membuat halaman terasa berat.',
+            solution: 'Saya menggunakan layout yang sederhana, pengelompokan konten yang jelas, serta gaya visual yang konsisten agar pengguna dapat menemukan aset dengan cepat.',
+            result: 'Website NyomotAset dapat diakses secara online dan menjadi media berbagi aset animasi yang lebih terstruktur untuk siswa animasi Skenda.',
+            learning: 'Saya belajar mengelola penyajian konten digital dalam bentuk katalog web, serta pentingnya struktur informasi dan desain responsif agar website bermanfaat bagi pengguna.'
           }
         },
         en: {
-          title: 'PPLG Portfolio Website', category: 'web', categoryLabel: 'Website',
-          summary: 'A personal portfolio website to present profile, skills, projects, experience, and contact professionally.',
-          problem: 'PPLG students need a clean medium to introduce themselves, their skills, and work to teachers, peers, or internship opportunities.',
-          goal: 'Build a responsive portfolio website with dark/light mode, clear navigation, and informative project details.',
-          role: 'Front-end web developer.',
-          features: ['Dark/Light mode', 'Project filter & search', 'Project detail modal', 'Validated form', 'Responsive'],
+          title: 'NyomotAset', category: 'web', categoryLabel: 'Website',
+          summary: 'An open animation asset sharing website for Skenda animation students to easily find and use assets.',
+          problem: 'Skenda animation students often struggle to find ready-to-use, well-organized, and easily accessible animation assets for learning and project needs.',
+          goal: 'Provide a simple web platform for openly sharing and accessing animation assets, making the learning and animation production process more efficient.',
+          role: 'Front-end web developer (interface design, page implementation, and asset content organization).',
+          features: ['Animation asset catalog', 'Easy-to-access web interface', 'Clear asset information', 'Demo & repository links', 'Responsive design'],
           detail: {
-            background: 'This website was developed as a personal web portfolio to meet the need for presenting myself and my work professionally.',
-            process: 'I structured the content, designed the dark/light appearance, built dynamic project components, then added form validation and JavaScript interactions.',
-            challenge: 'The challenge was keeping the design clean, contrast strong, and all features comfortable to use on desktop and mobile.',
-            solution: 'I used CSS variables for theming, responsive layouts, and simple modular JavaScript for filter, modal, theme, and validation.',
-            result: 'The portfolio has a clear structure, is easy to navigate, and is ready to be filled with more complete personal data.',
-            learning: 'I learned to combine structure, style, and interaction in one consistent and maintainable web project.'
+            background: 'NyomotAset was created as an open animation asset sharing platform for Skenda animation students. The project came from the need for asset sources that are easy to find and use in learning activities.',
+            process: 'I designed the page structure, prepared the asset catalog display, and implemented the interface using HTML, CSS, and JavaScript. I then checked the layout to keep it comfortable across different screen sizes.',
+            challenge: 'The main challenge was organizing the asset display to stay neat, easy to browse, and informative without making the page feel heavy.',
+            solution: 'I used a simple layout, clear content grouping, and consistent visual styling so users could find assets quickly.',
+            result: 'The NyomotAset website is accessible online and serves as a more structured animation asset sharing medium for Skenda animation students.',
+            learning: 'I learned how to manage digital content presentation in a web catalog format, and the importance of information structure and responsive design to make a website useful for users.'
           }
         }
       }
